@@ -1,3 +1,4 @@
+```css
 /* This is the base styling we set on index.css*/
 /* Google font link: https://fonts.google.com/specimen/Inter */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
@@ -105,5 +106,5 @@ page {
   background-color: var(--background-primary);
   box-shadow: var(--box-shadow);
 }
-
+```
 
