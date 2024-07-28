@@ -175,3 +175,92 @@ db.createUser({
    - In the "New Connection" dialog, enter the connection string: `mongodb://libAdmin:securePassword123@localhost:27017/library`.
    - Click "Connect".
 
+## Setting up Express Server
+
+Let us start by creating a src folder. Let us start with creating a .env to store the environment variables.
+
+```sh
+MONGO_USERNAME=###
+MONGO_PASSWORD=###
+
+SERVER_PORT=8000
+```
+
+Now let us create a config.ts file in the src folder to load the environment variables.
+
+```ts
+import dotenv from "dotenv";
+import { url } from "inspector";
+import { mongo } from "mongoose";
+
+dotenv.config();
+const MONGO_USERNAME: string = process.env.MONGO_USERNAME || "";
+const MONGO_PASSWORD: string = encodeURIComponent(
+  process.env.MONGO_PASSWORD || ""
+);
+
+const MONGO_URL: string = `mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@localhost:27017/library`;
+const PORT: number = process.env.SERVER_PORT
+  ? Number(process.env.SERVER_PORT)
+  : 8000;
+
+export const config = {
+  mongo: {
+    url: MONGO_URL,
+  },
+  server: {
+    port: PORT,
+  },
+};
+```
+
+Now let us create a server.ts file in the src folder and start the express server. We will also connect to the MongoDB database in a self-invoking async function.
+Ensure that the docker container is running before starting the server. You can start the server using the following command.
+
+```sh
+$ npm run dev
+```
+
+```ts
+import express, { Express, Request, Response } from "express";
+import cors from "cors";
+import { config } from "./config";
+import { func } from "joi";
+import mongoose from "mongoose";
+
+const PORT = config.server.port;
+
+const app: Express = express();
+app.use(express.json());
+app.use(cors());
+
+(async function startUp() {
+  try {
+    console.log(`starting server and connecting to : ${config.mongo.url}`);
+
+    await mongoose.connect(config.mongo.url, {
+      w: "majority",
+      retryWrites: true,
+      authMechanism: "DEFAULT",
+    });
+
+    app.get("/health", (req: Request, res: Response) => {
+      res.status(200).json({ message: "Server is running properly" });
+    });
+
+    app.listen(PORT, () => {
+      console.log(`Server is listening on port ${PORT}`);
+    });
+  } catch (error) {
+    console.log(`Could not make a connection to the database`, error);
+  }
+})();
+```
+
+### Testing the Server
+
+We can test server using Postman or curl. Let us test the health endpoint using curl.
+
+```sh
+$ curl http://localhost:8000/health
+```
