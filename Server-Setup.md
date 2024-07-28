@@ -1,6 +1,3 @@
-#LibMan
-
-A simple Mern stack project.
 
 ## Server Setup
 
