@@ -349,7 +349,18 @@ const App = () => (
 
 export default App;
 ```
+### Explanation  
 
+* counterSlice.js: This file uses createSlice from Redux Toolkit to create a slice of the Redux state. The slice includes the initial state, the reducer functions, and the action creators.
+* store.js: Configures the Redux store using configureStore from Redux Toolkit, which automatically sets up the Redux DevTools extension and other middleware.
+* Counter.js: The component uses useSelector to access the Redux state and useDispatch to dispatch actions. It includes an input field to dispatch an action with a payload.
+
+### Summary of Changes  
+
+* Redux Toolkit: Simplifies creating actions and reducers with createSlice.
+* Payloads: Added the incrementByAmount action to handle payloads.
+* Simplified Store Configuration: Used configureStore from Redux Toolkit.
+* This example demonstrates how Redux Toolkit can simplify Redux usage while maintaining the ability to dispatch actions with payloads.
 
 
 
