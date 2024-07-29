@@ -16,7 +16,7 @@ Redux is a predictable state container for JavaScript applications, commonly use
 1. Updating State: The store updates the state based on the result of the reducer.
 1. Subscribing to Changes: Any components or functions that need to know about the state change are notified.
 
-
+```
   +---------------------------+
   |                           |
   |      User Interface       |
@@ -63,6 +63,6 @@ Redux is a predictable state container for JavaScript applications, commonly use
   |                           |
   +---------------------------+
 
-
+```
 
 
