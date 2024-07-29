@@ -17,6 +17,51 @@ Redux is a predictable state container for JavaScript applications, commonly use
 1. Subscribing to Changes: Any components or functions that need to know about the state change are notified.
 
 
+  +---------------------------+
+  |                           |
+  |      User Interface       |
+  |                           |
+  +------------|--------------+
+               |
+               | (1) User interacts with the UI
+               |
+  +------------v--------------+
+  |                           |
+  |         Action            |
+  |                           |
+  +------------|--------------+
+               |
+               | (2) Action is dispatched
+               |
+  +------------v--------------+
+  |                           |
+  |         Store             |
+  |                           |
+  +------------|--------------+
+               |
+               | (3) Store forwards action to reducer
+               |
+  +------------v--------------+
+  |                           |
+  |         Reducer           |
+  |                           |
+  +------------|--------------+
+               |
+               | (4) Reducer processes action and updates state
+               |
+  +------------v--------------+
+  |                           |
+  |         State             |
+  |                           |
+  +------------|--------------+
+               |
+               | (5) Store updates state
+               |
+  +------------v--------------+
+  |                           |
+  |      User Interface       |
+  |                           |
+  +---------------------------+
 
 
 
